@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: slot-eureka-server
+  profiles:
+    active: prod
+
+server:
+  port: 8761
