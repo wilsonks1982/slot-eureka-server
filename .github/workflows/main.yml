@@ -22,12 +22,11 @@ jobs:
       - name: Build Docker Image
         run: |
           IMAGE=${{ secrets.DOCKERHUB_USERNAME }}/slot-eureka-server
-          docker build -t $IMAGE:latest .
-#          docker build -t $IMAGE:${{ github.sha }} .
-#          docker tag $IMAGE:${{ github.sha }} $IMAGE:latest
+          docker build -t $IMAGE:${{ github.sha }} .
+          docker tag $IMAGE:${{ github.sha }} $IMAGE:latest
 
       - name: Push Docker Images
         run: |
           IMAGE=${{ secrets.DOCKERHUB_USERNAME }}/slot-eureka-server
-#          docker push $IMAGE:${{ github.sha }}
+          docker push $IMAGE:${{ github.sha }}
           docker push $IMAGE:latest
