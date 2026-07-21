@@ -1,9 +1,6 @@
 services:
   eureka-server:
-    image: slot-eureka-server:latest
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: tykhegaming/slot-eureka-server:latest
     container_name: slot-eureka-server
     ports:
       - "8761:8761"
@@ -11,9 +8,9 @@ services:
         resources:
             limits:
               cpus: '1.0'
-              memory: 2048M
+              memory: 1024M
             reservations:
-              cpus: '0.50'
+              cpus: '1.0'
               memory: 1024M
     environment:
       - SPRING_PROFILES_ACTIVE=prod
